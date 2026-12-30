@@ -698,7 +698,7 @@ export default function BillsPage() {
                 </label>
                 <Select
                   value={selectedAccountId === 'none' ? '' : selectedAccountId}
-                  onValueChange={(val) => setSelectedAccountId(val)}
+                  onValueChange={(val) => setSelectedAccountId(val ?? '')}
                 >
                   <SelectTrigger className="w-full border text-right h-12 rounded-xl px-4" style={{ background: 'var(--secondary)', borderColor: 'var(--border)', color: 'var(--foreground)' }} dir="rtl">
                     <SelectValue placeholder={lang === 'ar' ? 'اختر الحساب البنكي...' : 'Choose bank account...'} />
@@ -731,7 +731,7 @@ export default function BillsPage() {
                 </label>
                 <Select
                   value={selectedAccountId === 'none' ? '' : selectedAccountId}
-                  onValueChange={(val) => setSelectedAccountId(val)}
+                  onValueChange={(val) => setSelectedAccountId(val ?? '')}
                 >
                   <SelectTrigger className="w-full border text-right h-12 rounded-xl px-4" style={{ background: 'var(--secondary)', borderColor: 'var(--border)', color: 'var(--foreground)' }} dir="rtl">
                     <SelectValue placeholder={lang === 'ar' ? 'اختر حساب الكاش...' : 'Choose cash account...'} />
@@ -759,7 +759,7 @@ export default function BillsPage() {
                 </label>
                 <Select
                   value={selectedAccountId === 'none' ? '' : selectedAccountId}
-                  onValueChange={(val) => setSelectedAccountId(val)}
+                  onValueChange={(val) => setSelectedAccountId(val ?? '')}
                 >
                   <SelectTrigger className="w-full border text-right h-12 rounded-xl px-4" style={{ background: 'var(--secondary)', borderColor: 'var(--border)', color: 'var(--foreground)' }} dir="rtl">
                     <SelectValue placeholder={lang === 'ar' ? 'اختر المحفظة...' : 'Choose wallet...'} />
@@ -793,7 +793,7 @@ export default function BillsPage() {
                   </label>
                   <Select
                     value={selectedAccountId === 'none' ? '' : selectedAccountId}
-                    onValueChange={(val) => setSelectedAccountId(val)}
+                    onValueChange={(val) => setSelectedAccountId(val ?? '')}
                   >
                     <SelectTrigger className="w-full border text-right h-11 rounded-xl px-4 text-xs font-semibold" style={{ background: 'var(--secondary)', borderColor: 'var(--border)', color: 'var(--foreground)' }} dir="rtl">
                       <SelectValue placeholder={lang === 'ar' ? 'اختر حساب المصدر...' : 'Choose source account...'} />
@@ -819,7 +819,7 @@ export default function BillsPage() {
                   </label>
                   <Select
                     value={transferTargetAccountId}
-                    onValueChange={(val) => setTransferTargetAccountId(val)}
+                    onValueChange={(val) => setTransferTargetAccountId(val ?? '')}
                   >
                     <SelectTrigger className="w-full border text-right h-11 rounded-xl px-4 text-xs font-semibold" style={{ background: 'var(--secondary)', borderColor: 'var(--border)', color: 'var(--foreground)' }} dir="rtl">
                       <SelectValue placeholder={lang === 'ar' ? 'اختر حساب المستقبل...' : 'Choose destination account...'} />
@@ -864,7 +864,7 @@ export default function BillsPage() {
                   </label>
                   <Select
                     value={selectedAccountId === 'none' ? '' : selectedAccountId}
-                    onValueChange={(val) => setSelectedAccountId(val)}
+                    onValueChange={(val) => setSelectedAccountId(val ?? '')}
                   >
                     <SelectTrigger className="w-full border text-right h-11 rounded-xl px-4 text-xs font-semibold" style={{ background: 'var(--secondary)', borderColor: 'var(--border)', color: 'var(--foreground)' }} dir="rtl">
                       <SelectValue placeholder={lang === 'ar' ? 'اختر حساب المصدر...' : 'Choose source account...'} />

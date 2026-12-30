@@ -18,8 +18,6 @@ export default function SettingsPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [profileLoading, setProfileLoading] = useState(false);
   const [passwordLoading, setPasswordLoading] = useState(false);
-  // Fetch real avatar from DB (handles RESET: sentinel from JWT)
-  const realAvatar = useRealAvatar(user?.id, user?.avatar);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

@@ -73,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         email: session.user.email ?? '',
         role: (session.user as any).role ?? 'member',
         // Use resolved avatar (fetched from DB) or fall back to session avatar
-        avatar: resolvedAvatar !== undefined ? resolvedAvatar : sessionAvatar,
+        avatar: (resolvedAvatar !== undefined ? resolvedAvatar : sessionAvatar) ?? undefined,
       }
     : null;
 
