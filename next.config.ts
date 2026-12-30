@@ -9,6 +9,10 @@ const withPWA = withPWAInit({
   skipWaiting: true,
 } as any);
 
+const BACKEND_URL =
+  process.env.BACKEND_URL ||
+  (process.env.NODE_ENV === 'production' ? 'https://home-mgmt-api.onrender.com' : 'http://localhost:5000');
+
 const nextConfig = {
   reactStrictMode: true,
   typescript: {
@@ -23,9 +27,14 @@ const nextConfig = {
   async rewrites() {
     return [
       {
+        // Browser calls go through Vercel so users whose network can't reach Render still work
+        source: '/backend/:path*',
+        destination: `${BACKEND_URL}/api/:path*`,
+      },
+      {
         // Proxy all /api/* to backend EXCEPT /api/auth/* which belongs to Auth.js
         source: '/api/:path((?!auth/).*)',
-        destination: `${process.env.BACKEND_URL || 'http://localhost:5000'}/api/:path*`,
+        destination: `${BACKEND_URL}/api/:path*`,
       },
     ];
   },

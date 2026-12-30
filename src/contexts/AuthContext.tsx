@@ -16,7 +16,7 @@ import { createContext, useContext, ReactNode, useCallback, useState, useEffect 
 import { useSession, signOut as nextAuthSignOut } from 'next-auth/react';
 import { authApi, User } from '@/lib/api';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const API_URL = (typeof window !== 'undefined' ? '/backend' : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'));
 
 interface AuthContextType {
   user: User | null;

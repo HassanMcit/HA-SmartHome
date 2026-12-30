@@ -1,5 +1,5 @@
 const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+  (typeof window !== 'undefined' ? '/backend' : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'));
 
 // ─── Token / User helpers (legacy stubs – kept for backward compat) ──────────
 export const getToken = (): string | null => {
